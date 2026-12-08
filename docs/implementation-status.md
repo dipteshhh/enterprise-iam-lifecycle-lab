@@ -1,6 +1,6 @@
 # Implementation status
 
-Last reviewed: **2026-11-26**. Scope: repository artifacts, owner-reported lifecycle implementation/results in E-005, and the separately captured bounded Oracle runtime exercise in E-004. Current owner-reported completion is distinct from independently inspected execution evidence. [Evidence ledger](evidence/README.md).
+Last updated: **2026-12-08**. Scope: repository artifacts, December 8 owner-reported AD DS results (E-006), November 26 owner-reported lifecycle results (E-005), and the separately captured Oracle runtime exercise (E-004). Current owner-reported completion is distinct from independently inspected execution evidence. [Evidence ledger](evidence/README.md).
 
 | Status | Meaning |
 |---|---|
@@ -45,9 +45,11 @@ Last reviewed: **2026-11-26**. Scope: repository artifacts, owner-reported lifec
 | Revised Create AccountRequest with role attributes | Successful later test (owner-reported) | Jane account created but missing ANALYST role caused grant failure; target role created; subsequent John provisioning succeeded. Original revised source unavailable |
 | Jane Doe entitlement recovery | Planned | Aggregation/correlation reported; entitlement recovery completion not supplied |
 | Leaver XML / BeanShell source in this update | Reconstructed, unexecuted example | Offline artifact checks only; no original Leaver export, schema import or IIQ execution |
-| On-premises AD domain, PowerShell and IIQ integration | Planned | No domain controller or local integration verified |
+| Windows Server AD DS foundation | Implemented and tested (owner-reported) | E-006; two writable DCs, DNS, domain joins, RSAT, OUs, groups, delegated admin, GPO, PowerShell CSV, Recycle Bin and one-host gMSA validation |
+| AD DS resilience and topology | Implemented and tested (owner-reported) | E-006; DC01 outage, DNS replication troubleshooting, RID Master transfer and simulated second site. Final post-cleanup replication output pending |
+| IIQ-to-AD lifecycle integration | Planned | Existing AD and IIQ labs are separate; no connected provisioning or reconciliation run |
 | AD → Entra hybrid sync | Planned | Choose ownership/topology before building |
-| SailPoint ISC tenant/source/profile/transforms/access/governance/API | Planned | Tenant access unconfirmed; practical execution gated on access |
+| SailPoint ISC tenant/source/profile/transforms/access/governance/API | Instructor-demonstrated or conceptual; independent implementation planned | No personal tenant or independent execution claimed |
 | SAML, OAuth/OIDC, SCIM and modern MFA hands-on exercises | Planned | Conceptual foundation only |
 | Access reviews/certifications, SoD and role mining | Planned | No campaign, policy or mining result inspected |
 | Entra CA, MFA, PIM, Identity Protection, access packages | Planned | Tenant features/licensing and exercises not verified |

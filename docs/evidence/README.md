@@ -1,6 +1,6 @@
 # Evidence ledger
 
-Updated on 2026-11-26 using the owner's latest lifecycle narrative, the existing repository and previously captured scoped Oracle runtime evidence. E-005 is an owner-report record, not newly collected runtime evidence.
+Updated on 2026-12-08 with a separate owner-report record for Northstar AD DS (E-006). Earlier entries document the owner's latest lifecycle narrative, the existing repository and previously captured scoped Oracle runtime evidence. E-005 is an owner-report record, not newly collected runtime evidence.
 
 | Evidence ID | Artifact inspected | What it establishes | What it does not establish |
 |---|---|---|---|
@@ -9,10 +9,11 @@ Updated on 2026-11-26 using the owner's latest lifecycle narrative, the existing
 | E-003 | Newly authored repository examples | Reviewable illustrative code, documentation and fixtures | Original IIQ exports or execution inside the owner's environment |
 | E-004 | [Oracle Create/Modify runtime record](oracle-create-modify-2026-11-20.md) and sanitized captures | Actual scoped requests 13/14, target grants, exact Link reconciliation, verification and sequential duplicate guards | Original custom-form completion, automatic correlation, login usability, broad compatibility or historical Ann/Bill evidence |
 | E-005 | [November 26 lifecycle implementation narrative](leaver-2026-11-26.md) | Owner-reported Joiner completion, primary Leaver test outcomes, final workflow contract, connector improvement and partial-provisioning lessons | Original Leaver/Joiner exports, new captured logs/SQL/screenshots, Mary's final regression, every Oracle access category or production readiness |
+| E-006 | [December 8 Northstar AD DS lab results](../../active-directory/validation.md) | Owner-reported access-control tests, limited DC outage, DNS recovery, site exercise and FSMO transfer | Original post-cleanup replication output, real WAN failover, production experience or connected IIQ/Entra integrations |
 
 The original README contained the title `enterprise-iam-lifecycle-lab` and described a hands-on lifecycle project using SailPoint IdentityIQ and Microsoft Entra ID. It contained no configuration, code or test evidence. The initial working tree was clean; `main` tracked `origin/main` at the original HTTPS remote.
 
-During the initial foundation no runtime artifacts were inspected. E-004 later inspected the local IIQ installation, private application/workflow exports and actual synthetic request/database results. Only its bounded capabilities are independently Verified. E-005 adds the owner's later implemented/tested lifecycle status while retaining the missing-source and evidence boundary. Other historical configurations and platforms remain evidence pending.
+During the initial foundation no runtime artifacts were inspected. E-004 later inspected the local IIQ installation, private application/workflow exports and actual synthetic request/database results. Only its bounded capabilities are independently Verified. E-005 adds the owner's later implemented/tested lifecycle status while retaining the missing-source and evidence boundary. E-006 similarly records owner-reported checks, not a new independent execution review. Other historical configurations and platforms retain their established evidence labels.
 
 ## Add a runtime record
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 — Northstar Active Directory home lab
+
+- Documented the two-controller Windows Server 2025 topology, scoped help-desk delegation and HR share permissions.
+- Added the planned outage, DNS replication recovery and RID Master transfer tests with owner-report provenance and explicit limits.
+- Separated completed local AD work from planned IIQ-to-AD and Entra hybrid integration. Existing IdentityIQ evidence remains unchanged.
+
 ## 2026-11-26 — Northstar Health Leaver implementation documentation
 
 - Updated current Joiner/Mover/Leaver status from the owner's latest report, distinguishing reported results from captured runtime evidence.

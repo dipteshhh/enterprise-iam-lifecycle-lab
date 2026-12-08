@@ -1,6 +1,6 @@
 # Enterprise Identity and Access Management Engineering Lab
 
-An independently developed IAM and identity security portfolio by **Diptesh Shahi Thakuri**, a Computer Science graduate building practical engineering experience. The primary hands-on platform is **SailPoint IdentityIQ**. This repository connects application integration, identity governance, programming and troubleshooting through a fictional organization, **Northstar Health**.
+An independently developed IAM and identity security portfolio by **Diptesh Shahi Thakuri**, a Computer Science graduate building practical engineering experience. The hands-on tracks are **SailPoint IdentityIQ** and **Windows Server Active Directory Domain Services (AD DS)**. This repository connects application integration, identity governance, programming and troubleshooting through a fictional organization, **Northstar Health**.
 
 The project demonstrates authoritative HR integration, Joiner and Leaver automation, role-based and direct entitlement provisioning, Java/BeanShell scripting, XML workflow development, Oracle integration, connector APIs, access reconciliation and IAM troubleshooting. Northstar Health is a hands-on enterprise simulation, not professional employment experience or a production healthcare deployment.
 
@@ -16,7 +16,13 @@ The project demonstrates authoritative HR integration, Joiner and Leaver automat
 
 These are the current owner-reported lifecycle statuses. Detailed source/evidence limits remain explicit in each lab; the final no-Oracle-account Leaver path has not been separately retested after final workflow changes. Broader pre-hire, Entra and licensing work remains planned.
 
-## Latest lab: automated Northstar Health offboarding
+## Featured lab: Northstar Active Directory
+
+Built a two-controller Windows Server 2025 domain to test least-privilege help-desk administration and continuity during a planned controller outage. With DC01 offline, a new test user could sign in and delegated password resets still worked. After restoration, a DNS lookup failure blocked replication; troubleshooting and synchronization brought the recovery check back to zero reported failures.
+
+[AD lab overview](active-directory/README.md) · [Architecture](active-directory/architecture.md) · [Access and resilience tests](active-directory/validation.md). December 8 results are owner-reported home-lab tests. Fresh post-cleanup replication output has not been published.
+
+## IdentityIQ lab: automated Northstar Health offboarding
 
 **Implementation and primary testing completed November 26, 2026.** An `Active` → `Terminated` change in the synthetic **Northstar Workday HR** CSV, followed by Northstar Account Aggregation and Identity Refresh with Process Events, launches **Northstar Leaver Workflow** (`IdentityLifecycle`). Twelve conditional steps discover accounts/access and use three LCM Provisioning calls to lock Oracle accounts, remove assigned Business Roles and revoke remaining Oracle roles/system privileges.
 
@@ -48,7 +54,9 @@ Northstar Health is a fictional healthcare organization whose employees, contrac
 | Joiner lifecycle | Implemented and tested as reported; earlier source/practice retained. Pre-hire/Entra/licensing coverage remains unverified/planned |
 | Leaver lifecycle | Implemented; primary locking, role-based removal and direct-grant removal scenarios tested as reported |
 | Mover lifecycle | Planned |
-| AD, hybrid identity and SailPoint ISC | Planned practical work; no working local AD domain or ISC tenant confirmed |
+| Windows Server AD DS | Two-controller home lab implemented and tested (owner-reported); see [Northstar AD DS](active-directory/README.md) |
+| Hybrid sync and IIQ-to-AD | Planned; not connected in this lab |
+| SailPoint ISC | Instructor-demonstrated or conceptual; no independent tenant implementation |
 | Authentication protocols and governance | Conceptual foundation with planned hands-on exercises |
 
 The reported local stack is macOS Apple Silicon, Tomcat 9, JDK 17 and MySQL 8, with Oracle Free in Docker. Earlier scoped testing inspected IIQ 8.3; the exact November 26 configuration and vendor-supported combination were not newly validated. [Environment and limitations](docs/lab-environment.md).
@@ -111,7 +119,7 @@ These historical modules retain their original evidence boundaries; later scoped
 | Module | Initial foundation and future practical work |
 |---|---|
 | [SailPoint ISC](sailpoint-isc/README.md) | Sources, identity profiles, transforms, access profiles, roles, lifecycle, governance and APIs; tenant access must be established |
-| [Active Directory](active-directory/README.md) | AD DS, DNS, users/groups, LDAP/Kerberos, delegation, GPO and PowerShell exercises |
+| [Active Directory](active-directory/README.md) | Two DCs, AD-integrated DNS, delegation, GPO, access controls and replication recovery |
 | [Microsoft Entra ID](microsoft-entra-id/README.md) | App registrations/service principals, SSO, Graph, Conditional Access, governance, PIM and hybrid identity |
 | [IAM concepts](iam-fundamentals/README.md), [glossary](iam-fundamentals/glossary.md) and [protocols](iam-fundamentals/protocols.md) | Authentication/authorization, IAM/IGA, RBAC/ABAC, SAML/OIDC/OAuth, SCIM, MFA, PAM and Zero Trust |
 | [Identity governance](identity-governance/README.md) | Requests, reviews, certifications, SoD, least privilege, evidence and carefully scoped compliance context |
@@ -125,7 +133,7 @@ labs/leaver/             Leaver design, implementation, tests, troubleshooting a
 workflows/leaver/        Clearly labeled reconstructed workflow XML
 sailpoint-identityiq/     Existing lab history, rules, integration and workflow design
 sailpoint-isc/            Conceptual alternative and access-gated exercise roadmap
-active-directory/        Planned AD and hybrid lab
+active-directory/        Implemented AD DS lab; hybrid integrations planned
 microsoft-entra-id/       Cloud identity learning and implementation roadmap
 iam-fundamentals/         Concepts, glossary and protocol guide
 identity-governance/      Governance controls and evidence requirements
@@ -155,7 +163,7 @@ Earlier platform-specific `.bsh` files remain beside their documentation. New re
 
 ## Roadmap and maintenance
 
-Next: retest the final no-Oracle-account Leaver path and collect original sanitized evidence → add provisioning result validation, exception/recovery handling and automated reconciliation → implement Mover → extend to AD/Entra and broader governance. [Detailed roadmap](docs/learning-roadmap.md) · [Leaver enhancements](labs/leaver/future-enhancements.md) · [Troubleshooting](docs/troubleshooting.md) · [Resources](learning/resources.md) · [Contribution conventions](CONTRIBUTING.md) · [Quality record](docs/quality-assurance.md).
+Next: retest the final no-Oracle-account Leaver path and collect original sanitized evidence → add provisioning result validation, exception/recovery handling and automated reconciliation → implement Mover → connect the existing AD lab to IIQ and Entra in separate, scoped exercises. [Detailed roadmap](docs/learning-roadmap.md) · [Leaver enhancements](labs/leaver/future-enhancements.md) · [Troubleshooting](docs/troubleshooting.md) · [Resources](learning/resources.md) · [Contribution conventions](CONTRIBUTING.md) · [Quality record](docs/quality-assurance.md).
 
 The existing repository remains `enterprise-iam-lifecycle-lab`. A [historical naming proposal](docs/repository-migration.md) is retained for context; no rename or new repository is part of this update.
 
