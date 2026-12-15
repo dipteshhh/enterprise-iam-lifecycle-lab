@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: **2026-12-08**. Scope: repository artifacts, December 8 owner-reported AD DS results (E-006), November 26 owner-reported lifecycle results (E-005), and the separately captured Oracle runtime exercise (E-004). Current owner-reported completion is distinct from independently inspected execution evidence. [Evidence ledger](evidence/README.md).
+Last updated: **2026-12-15**. Scope: repository artifacts, December 14 owner-reported IdentityIQ AD integration (E-007), December 8 owner-reported AD DS results (E-006), November 26 owner-reported lifecycle results (E-005), and the separately captured Oracle runtime exercise (E-004). Current owner-reported completion is distinct from independently inspected execution evidence. [Evidence ledger](evidence/README.md).
 
 | Status | Meaning |
 |---|---|
@@ -47,7 +47,9 @@ Last updated: **2026-12-08**. Scope: repository artifacts, December 8 owner-repo
 | Leaver XML / BeanShell source in this update | Reconstructed, unexecuted example | Offline artifact checks only; no original Leaver export, schema import or IIQ execution |
 | Windows Server AD DS foundation | Implemented and tested (owner-reported) | E-006; two writable DCs, DNS, domain joins, RSAT, OUs, groups, delegated admin, GPO, PowerShell CSV, Recycle Bin and one-host gMSA validation |
 | AD DS resilience and topology | Implemented and tested (owner-reported) | E-006; DC01 outage, DNS replication troubleshooting, RID Master transfer and simulated second site. Final post-cleanup replication output pending |
-| IIQ-to-AD lifecycle integration | Planned | Existing AD and IIQ labs are separate; no connected provisioning or reconciliation run |
+| Authenticated LDAP, Kerberos and AD certificate trust | Implemented and tested in the lab (owner-reported) | E-007; authenticated queries, ticket exercises, and LDAPS certificate and hostname checks |
+| AD Direct over LDAPS: aggregation and correlation | Implemented and tested in the lab (owner-reported) | E-007; 8 accounts and 4 groups aggregated; one HR match and its group membership individually verified |
+| AD provisioning and automated AD lifecycle workflows | Deferred | IQService not installed in this exercise; no AD writes or automated AD offboarding tested |
 | AD → Entra hybrid sync | Planned | Choose ownership/topology before building |
 | SailPoint ISC tenant/source/profile/transforms/access/governance/API | Instructor-demonstrated or conceptual; independent implementation planned | No personal tenant or independent execution claimed |
 | SAML, OAuth/OIDC, SCIM and modern MFA hands-on exercises | Planned | Conceptual foundation only |
