@@ -14,6 +14,7 @@ Northstar is a fictional organization. The lab addresses three operating needs: 
 
 - [Architecture and build](architecture.md): two writable controllers, DNS, global catalog, FSMO roles, one site and two domain-joined client workstations.
 - [Validation and troubleshooting](validation.md): expected and reported outcomes, evidence limits and read-only verification commands.
-- [IdentityIQ lifecycle lab](../README.md): a separate implementation against synthetic HR and Oracle. IIQ-to-AD and AD-to-Entra are future integrations.
+- [Northstar AD onboarding in IdentityIQ over LDAPS](identityiq-ldaps.md): December 14 integration, verified read-side results, and the offboarding gap. AD provisioning remains deferred; AD-to-Entra sync remains planned.
+- [IdentityIQ lifecycle lab](../README.md): earlier Joiner and Leaver automation against synthetic HR and Oracle.
 
 Results are owner-reported tests in an isolated VM lab. No production use, end-to-end hybrid identity or Microsoft credential is claimed. Raw logs, screenshots and credentials are not included.

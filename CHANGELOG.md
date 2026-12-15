@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — Northstar AD and IdentityIQ integration documentation
+
+- Documented the December 14 home-lab integration: authenticated LDAP and Kerberos exercises, AD CS certificate trust, Java/Tomcat troubleshooting, and AD Direct over LDAPS.
+- Recorded 8 accounts, 4 groups, one individually verified HR match, and residual AD access after HR termination. No AD write or remediation was performed in this exercise.
+- Updated the lab READMEs, architecture, status register and evidence ledger without changing the existing lifecycle workflows or Oracle evidence.
+
 ## 2026-12-08 — Northstar Active Directory home lab
 
 - Documented the two-controller Windows Server 2025 topology, scoped help-desk delegation and HR share permissions.
