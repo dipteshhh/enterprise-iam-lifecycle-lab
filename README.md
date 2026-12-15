@@ -22,6 +22,10 @@ Built a two-controller Windows Server 2025 domain to test least-privilege help-d
 
 [AD lab overview](active-directory/README.md) · [Architecture](active-directory/architecture.md) · [Access and resilience tests](active-directory/validation.md). December 8 results are owner-reported home-lab tests. Fresh post-cleanup replication output has not been published.
 
+### Northstar Active Directory integration with IdentityIQ
+
+Connected AD DS to IdentityIQ 8.3 over LDAPS and aggregated **8 accounts and 4 groups**. Verified one employee-ID match to synthetic Workday HR and its HR group membership. The same test revealed an enabled AD account after HR termination and Oracle disablement. [Read the integration case study](active-directory/identityiq-ldaps.md). AD writes and automated offboarding were not implemented.
+
 ## IdentityIQ lab: automated Northstar Health offboarding
 
 **Implementation and primary testing completed November 26, 2026.** An `Active` → `Terminated` change in the synthetic **Northstar Workday HR** CSV, followed by Northstar Account Aggregation and Identity Refresh with Process Events, launches **Northstar Leaver Workflow** (`IdentityLifecycle`). Twelve conditional steps discover accounts/access and use three LCM Provisioning calls to lock Oracle accounts, remove assigned Business Roles and revoke remaining Oracle roles/system privileges.
@@ -55,9 +59,10 @@ Northstar Health is a fictional healthcare organization whose employees, contrac
 | Leaver lifecycle | Implemented; primary locking, role-based removal and direct-grant removal scenarios tested as reported |
 | Mover lifecycle | Planned |
 | Windows Server AD DS | Two-controller home lab implemented and tested (owner-reported); see [Northstar AD DS](active-directory/README.md) |
-| Hybrid sync and IIQ-to-AD | Planned; not connected in this lab |
+| AD Direct connector and LDAPS | Implemented and tested (owner-reported): account/group aggregation and one employee-ID match |
 | SailPoint ISC | Instructor-demonstrated or conceptual; no independent tenant implementation |
-| Authentication protocols and governance | Conceptual foundation with planned hands-on exercises |
+| AD provisioning and AD-to-Entra sync | Deferred or planned; not implemented |
+| Authentication protocols and governance | Authenticated LDAP, Kerberos and LDAPS tested in the lab; other protocols remain conceptual or planned |
 
 The reported local stack is macOS Apple Silicon, Tomcat 9, JDK 17 and MySQL 8, with Oracle Free in Docker. Earlier scoped testing inspected IIQ 8.3; the exact November 26 configuration and vendor-supported combination were not newly validated. [Environment and limitations](docs/lab-environment.md).
 
@@ -133,7 +138,7 @@ labs/leaver/             Leaver design, implementation, tests, troubleshooting a
 workflows/leaver/        Clearly labeled reconstructed workflow XML
 sailpoint-identityiq/     Existing lab history, rules, integration and workflow design
 sailpoint-isc/            Conceptual alternative and access-gated exercise roadmap
-active-directory/        Implemented AD DS lab; hybrid integrations planned
+active-directory/        Implemented AD DS lab and IIQ directory ingestion; AD-to-Entra sync planned
 microsoft-entra-id/       Cloud identity learning and implementation roadmap
 iam-fundamentals/         Concepts, glossary and protocol guide
 identity-governance/      Governance controls and evidence requirements
