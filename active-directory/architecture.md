@@ -12,7 +12,9 @@ flowchart LR
         C --> D2
         D1 <-->|"AD replication"| D2
     end
-    I["IdentityIQ | separate lab"] -.->|"Planned AD provisioning"| D1
+    HR["Synthetic Workday HR feed"] -->|"Authoritative employment attributes"| I["SailPoint IdentityIQ 8.3"]
+    D1 -->|"Read: LDAPS account and group aggregation"| I
+    I -.->|"AD provisioning deferred"| D1
     D1 -.->|"Planned scoped sync"| E["Microsoft Entra ID"]
 ```
 
@@ -30,6 +32,6 @@ flowchart LR
 5. Created the KDS root key and a Payroll gMSA, authorized and installed it on DC01, and checked it with `Test-ADServiceAccount`. This validates one host, not a running application.
 6. Created a temporary site, associated a subnet, moved a controller and inspected link cost, interval and schedule. The temporary site was removed; no separate routed network or WAN replication was tested.
 
-## Next integration
+## Integration boundaries
 
-In a separate test, use a synthetic HR record to drive a governed IdentityIQ change, confirm the intended AD account and group state, then test scoped directory sync to Entra. Recheck changes at each target. This is a proposed architecture, not an implemented connection. SailPoint ISC remains a separate learning track.
+The [December 14 integration](identityiq-ldaps.md) used the AD Direct connector over LDAPS to ingest accounts and groups. A lab Enterprise Root CA signed the domain controller certificate, and Tomcat used a dedicated Java truststore. The solid directory-to-IdentityIQ arrow represents the implemented read path. The dashed arrows are separate future work: AD writes and AD-to-Entra sync. SailPoint ISC remains a separate learning track.
